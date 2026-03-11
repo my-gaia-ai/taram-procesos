@@ -1,0 +1,2062 @@
+<!DOCTYPE html><html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="style.css" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taram Capital — Revisión de Procesos</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">TARAM <span>CAPITAL</span></div>
+  <div class="header-sep"></div>
+  <div class="header-meta">Revisión de Procesos · 2025</div>
+  <div class="progress-wrap">
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" id="globalProgressBar" style="width:0%"></div>
+    </div>
+    <div class="progress-label" id="globalProgressLabel">0 / 235 revisados</div>
+  </div>
+  <div class="header-stats">
+    <div class="hstat">
+      <div class="hstat-num" id="statTotal">235</div>
+      <div class="hstat-label">Subprocesos</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num" id="statProc">23</div>
+      <div class="hstat-label">Procesos</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">5</div>
+      <div class="hstat-label">Entidades</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">8</div>
+      <div class="hstat-label">Personas</div>
+    </div>
+  </div>
+</header>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="search-wrap">
+    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path>
+    </svg>
+    <input type="text" class="search-input" id="searchInput" placeholder="Buscar proceso o subproceso…">
+  </div>
+
+  <div class="toolbar-sep"></div>
+
+  <div class="filter-group" id="entFilterGroup">
+    <span class="filter-label">Entidad</span>
+    <button class="pill-btn active" data-ent="ALL">Todas</button>
+    <button class="pill-btn" data-ent="ADM TARAM">ADM</button>
+    <button class="pill-btn" data-ent="TVPN">TVPN</button>
+    <button class="pill-btn" data-ent="FIP TARAM I">FIP I</button>
+    <button class="pill-btn" data-ent="FIP TARAM II">FIP II</button>
+    <button class="pill-btn" data-ent="FIP ARAUCARIA">Araucaria</button>
+  </div>
+
+  <div class="toolbar-sep"></div>
+
+  <span class="filter-label">Persona</span>
+  <select class="filter-select" id="personFilter">
+    <option value="ALL">Todas</option>
+    <option value="F Camposa">Felipe Camposa</option>
+    <option value="J Vasquez">Juan Vásquez</option>
+    <option value="F Schuler">Francisco Schuler</option>
+    <option value="F Marin">Francisco Marín</option>
+    <option value="A Opazo">Angélica Opazo</option>
+    <option value="R Giacaman">Rodrigo Giacaman</option>
+    <option value="Rosario">Rosario</option>
+    <option value="Karina">Karina</option>
+  </select>
+
+  <select class="filter-select" id="roleFilter">
+    <option value="ALL">Todos los roles</option>
+    <option value="A">A — Accountable</option>
+    <option value="R">R — Responsible</option>
+    <option value="C">C — Consulted</option>
+    <option value="S">S — Support</option>
+    <option value="I">I — Informed</option>
+  </select>
+
+  <div class="view-toggle">
+    <button class="view-btn active" id="btnViewTable">
+      <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M3 10h18M3 14h18M3 6h18M3 18h18"></path>
+      </svg>
+      Tabla
+    </button>
+    <button class="view-btn" id="btnViewCards">
+      <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect>
+      </svg>
+      Tarjetas
+    </button>
+  </div>
+</div>
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <span class="status-filter-label">Estado</span>
+  <button class="status-pill active" data-status="all"><span class="dot" style="background:var(--text3)"></span>Todos</button>
+  <button class="status-pill" data-status="pending"><span class="dot" style="background:var(--pending)"></span>Pendiente</button>
+  <button class="status-pill" data-status="reviewed"><span class="dot" style="background:var(--reviewed)"></span>Revisado ✓</button>
+  <button class="status-pill" data-status="needs-work"><span class="dot" style="background:var(--needs-work)"></span>Necesita trabajo</button>
+  <div class="status-counts" id="statusCounts">Mostrando 235 subprocesos</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">Procesos</div>
+    </div>
+    <div id="sidebarList">
+      <div class="proc-group" data-key="ADM TARAM||ADMIN ESTRATEGIA">
+        <div class="proc-group-header selected">
+          <div class="ent-dot" style="background:#3b82f6"></div>
+          <div class="proc-group-name">ADMIN ESTRATEGIA</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">3</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="ADM TARAM||ADMIN + LEGAL &amp; FINANCIERA">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#3b82f6"></div>
+          <div class="proc-group-name">ADMIN + LEGAL &amp; FINANCIERA</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">22</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="TVPN||TVPN – DISEÑO">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#8b5cf6"></div>
+          <div class="proc-group-name">TVPN – DISEÑO</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">3</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="TVPN||TVPN – COMUNIDAD">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#8b5cf6"></div>
+          <div class="proc-group-name">TVPN – COMUNIDAD</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">6</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="TVPN||TVPN – FOUNDERS">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#8b5cf6"></div>
+          <div class="proc-group-name">TVPN – FOUNDERS</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">3</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="TVPN||TVPN – INVERSIÓN">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#8b5cf6"></div>
+          <div class="proc-group-name">TVPN – INVERSIÓN</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">3</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="TVPN||TVPN – PORTAFOLIO">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#8b5cf6"></div>
+          <div class="proc-group-name">TVPN – PORTAFOLIO</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">3</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="TVPN||TVPN – POSICIONAMIENTO">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#8b5cf6"></div>
+          <div class="proc-group-name">TVPN – POSICIONAMIENTO</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">3</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="TVPN||TVPN – OPERACIÓN">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#8b5cf6"></div>
+          <div class="proc-group-name">TVPN – OPERACIÓN</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">5</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="ADM TARAM||GOBIERNO CORPORATIVO ADM">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#3b82f6"></div>
+          <div class="proc-group-name">GOBIERNO CORPORATIVO ADM</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">3</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM I||GOBIERNO CORPORATIVO FIPs">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#10b981"></div>
+          <div class="proc-group-name">GOBIERNO CORPORATIVO FIPs</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||GOBIERNO CORPORATIVO FIPs">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">GOBIERNO CORPORATIVO FIPs</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||GOBIERNO CORPORATIVO FIPs">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">GOBIERNO CORPORATIVO FIPs</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM I||FIPs GESTION LEGAL &amp; FINANCIERA">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#10b981"></div>
+          <div class="proc-group-name">FIPs GESTION LEGAL &amp; FINANCIERA</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">12</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||FIPs GESTION LEGAL &amp; FINANCIERA">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">FIPs GESTION LEGAL &amp; FINANCIERA</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">12</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||FIPs GESTION LEGAL &amp; FINANCIERA">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">FIPs GESTION LEGAL &amp; FINANCIERA</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">12</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM I||METRICAS">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#10b981"></div>
+          <div class="proc-group-name">METRICAS</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM I||PORTFOLIO">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#10b981"></div>
+          <div class="proc-group-name">PORTFOLIO</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM I||EXITS (APOYO)">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#10b981"></div>
+          <div class="proc-group-name">EXITS (APOYO)</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">5</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||FUNDRAISING">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">FUNDRAISING</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">8</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||SOURCING">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">SOURCING</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">5</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||EVAL PRELIM">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">EVAL PRELIM</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">5</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||EVAL AVANZADA">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">EVAL AVANZADA</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">8</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||IC">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">IC</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||DUE DILIGENCE">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">DUE DILIGENCE</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">8</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||CAPITAL CALLS">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">CAPITAL CALLS</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">3</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||DESEMBOLSO - INVERSION">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">DESEMBOLSO - INVERSION</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">6</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||METRICAS">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">METRICAS</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||PORTFOLIO">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">PORTFOLIO</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP TARAM II||EXITS (APOYO)">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#f59e0b"></div>
+          <div class="proc-group-name">EXITS (APOYO)</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">5</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||FUNDRAISING">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">FUNDRAISING</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">8</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||SOURCING">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">SOURCING</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">5</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||EVAL PRELIM">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">EVAL PRELIM</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">5</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||EVAL AVANZADA">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">EVAL AVANZADA</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">8</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||IC">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">IC</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||DUE DILIGENCE">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">DUE DILIGENCE</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">8</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||CAPITAL CALLS">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">CAPITAL CALLS</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">3</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||DESEMBOLSO - INVERSION">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">DESEMBOLSO - INVERSION</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">6</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||METRICAS">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">METRICAS</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||PORTFOLIO">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">PORTFOLIO</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">4</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="proc-group" data-key="FIP ARAUCARIA||EXITS (APOYO)">
+        <div class="proc-group-header ">
+          <div class="ent-dot" style="background:#ef4444"></div>
+          <div class="proc-group-name">EXITS (APOYO)</div>
+          <div class="proc-group-meta">
+            <div class="proc-count">5</div>
+            <div class="proc-status-dot pending"></div>
+          </div>
+        </div>
+        <div class="proc-mini-bar">
+          <div class="proc-mini-bar-fill" style="width:0%"></div>
+        </div>
+      </div></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content" id="mainContent">
+
+    <!-- TABLE VIEW -->
+    <div class="view-table" id="viewTable">
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-icon">📋</div>
+        <div class="empty-text">Selecciona un proceso del panel izquierdo</div>
+      </div>
+
+      <div class="proc-detail active" id="procDetail">
+        <div class="detail-header">
+          <div class="detail-breadcrumb" id="detailBreadcrumb">
+    <div class="crumb-ent">
+      <div class="ent-dot" style="background:#3b82f6;width:7px;height:7px;border-radius:50%"></div>
+      <span>ADM TARAM</span>
+    </div>
+    <span class="sep">›</span>
+    <span>ADMIN ESTRATEGIA</span>
+  </div>
+          <div class="detail-title-row">
+            <div class="detail-title" id="detailTitle">ADMIN ESTRATEGIA</div>
+            <div class="detail-subcount" id="detailSubcount">3 subprocesos</div>
+            <button class="status-badge pending" id="procStatusBtn">
+              <span id="procStatusDot" class="dot" style="width:7px;height:7px;border-radius:50%;background:var(--pending)"></span>
+              <span id="procStatusText">Pendiente</span>
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="tableHead">
+    <th class="sub-col"># Subproceso</th>
+    
+      <th class="person-col">
+        <div class="person-header">
+          <div class="person-avatar" style="background:#3b82f622;color:#3b82f6">FC</div>
+          <div class="person-name"><strong>Felipe</strong><br>Camposa</div>
+        </div>
+      </th>
+    
+      <th class="person-col">
+        <div class="person-header">
+          <div class="person-avatar" style="background:#8b5cf622;color:#8b5cf6">JV</div>
+          <div class="person-name"><strong>Juan</strong><br>Vásquez</div>
+        </div>
+      </th>
+    
+      <th class="person-col">
+        <div class="person-header">
+          <div class="person-avatar" style="background:#06b6d422;color:#06b6d4">FS</div>
+          <div class="person-name"><strong>Francisco</strong><br>Schuler</div>
+        </div>
+      </th>
+    
+      <th class="person-col">
+        <div class="person-header">
+          <div class="person-avatar" style="background:#f59e0b22;color:#f59e0b">FM</div>
+          <div class="person-name"><strong>Francisco</strong><br>Marín</div>
+        </div>
+      </th>
+    
+      <th class="person-col">
+        <div class="person-header">
+          <div class="person-avatar" style="background:#10b98122;color:#10b981">AO</div>
+          <div class="person-name"><strong>Angélica</strong><br>Opazo</div>
+        </div>
+      </th>
+    
+      <th class="person-col">
+        <div class="person-header">
+          <div class="person-avatar" style="background:#ef444422;color:#ef4444">RG</div>
+          <div class="person-name"><strong>Rodrigo</strong><br>Giacaman</div>
+        </div>
+      </th>
+    
+      <th class="person-col">
+        <div class="person-header">
+          <div class="person-avatar" style="background:#f9731622;color:#f97316">RS</div>
+          <div class="person-name"><strong>Rosario</strong></div>
+        </div>
+      </th>
+    
+      <th class="person-col">
+        <div class="person-header">
+          <div class="person-avatar" style="background:#a78bfa22;color:#a78bfa">KN</div>
+          <div class="person-name"><strong>Karina</strong></div>
+        </div>
+      </th>
+    
+    <th class="notes-col">Notas / Objetivo</th>
+    <th class="status-col">Estado</th>
+  </tr>
+            </thead>
+            <tbody id="tableBody">
+      <tr class="pending-row" id="row-ADM%20TARAM%7C%7CADMIN%20ESTRATEGIA%7C%7CReclutamiento%20y%20onboarding%20de%20equipo">
+        <td class="subproceso-cell">
+          <span style="color:var(--text3);font-family:'IBM Plex Mono',monospace;font-size:10px;margin-right:6px">01</span>
+          Reclutamiento y onboarding de equipo
+        </td>
+        <td class="person-cell"><span class="badge badge-A">A</span></td><td class="person-cell"><span class="badge badge-S">S</span></td><td class="person-cell"><span class="badge badge-I">I</span></td><td class="person-cell"><span class="badge badge-S">S</span></td><td class="person-cell"><span class="badge badge-R">R</span></td><td class="person-cell"><span class="badge badge-I">I</span></td><td class="person-cell"><span class="badge-empty">–</span></td><td class="person-cell"><span class="badge-empty">–</span></td>
+        <td class="notes-cell">
+          <textarea class="nota-edit" placeholder="Agregar nota de revisión…"></textarea>
+        </td>
+        <td>
+          <div class="row-status-toggle">
+            <button class="rst " title="Revisado">✓</button>
+            <button class="rst " title="Necesita trabajo">⚠</button>
+            <button class="rst active-p" title="Pendiente">—</button>
+          </div>
+        </td>
+      </tr>
+      <tr class="pending-row" id="row-ADM%20TARAM%7C%7CADMIN%20ESTRATEGIA%7C%7CPlanificaci%C3%B3n%20estrat%C3%A9gica">
+        <td class="subproceso-cell">
+          <span style="color:var(--text3);font-family:'IBM Plex Mono',monospace;font-size:10px;margin-right:6px">02</span>
+          Planificación estratégica
+        </td>
+        <td class="person-cell"><span class="badge badge-A">A</span></td><td class="person-cell"><span class="badge badge-R">R</span></td><td class="person-cell"><span class="badge badge-S">S</span></td><td class="person-cell"><span class="badge badge-S">S</span></td><td class="person-cell"><span class="badge badge-S">S</span></td><td class="person-cell"><span class="badge badge-S">S</span></td><td class="person-cell"><span class="badge badge-I">I</span></td><td class="person-cell"><span class="badge badge-I">I</span></td>
+        <td class="notes-cell">
+          <textarea class="nota-edit" placeholder="Agregar nota de revisión…"></textarea>
+        </td>
+        <td>
+          <div class="row-status-toggle">
+            <button class="rst " title="Revisado">✓</button>
+            <button class="rst " title="Necesita trabajo">⚠</button>
+            <button class="rst active-p" title="Pendiente">—</button>
+          </div>
+        </td>
+      </tr>
+      <tr class="pending-row" id="row-ADM%20TARAM%7C%7CADMIN%20ESTRATEGIA%7C%7CActualizaci%C3%B3n%20de%20procesos">
+        <td class="subproceso-cell">
+          <span style="color:var(--text3);font-family:'IBM Plex Mono',monospace;font-size:10px;margin-right:6px">03</span>
+          Actualización de procesos
+        </td>
+        <td class="person-cell"><span class="badge badge-R">R</span></td><td class="person-cell"><span class="badge badge-S">S</span></td><td class="person-cell"><span class="badge badge-C">C</span></td><td class="person-cell"><span class="badge badge-S">S</span></td><td class="person-cell"><span class="badge badge-A">A</span></td><td class="person-cell"><span class="badge badge-C">C</span></td><td class="person-cell"><span class="badge badge-C">C</span></td><td class="person-cell"><span class="badge badge-C">C</span></td>
+        <td class="notes-cell">
+          <textarea class="nota-edit" placeholder="Agregar nota de revisión…"></textarea>
+        </td>
+        <td>
+          <div class="row-status-toggle">
+            <button class="rst " title="Revisado">✓</button>
+            <button class="rst " title="Necesita trabajo">⚠</button>
+            <button class="rst active-p" title="Pendiente">—</button>
+          </div>
+        </td>
+      </tr></tbody>
+          </table>
+        </div>
+        <div class="legend">
+          <span class="legend-label">RACI:</span>
+          <span class="legend-item"><span class="badge badge-A">A</span> Accountable — dueño del resultado</span>
+          <span class="legend-item"><span class="badge badge-R">R</span> Responsible — ejecuta</span>
+          <span class="legend-item"><span class="badge badge-C">C</span> Consulted</span>
+          <span class="legend-item"><span class="badge badge-S">S</span> Support</span>
+          <span class="legend-item"><span class="badge badge-I">I</span> Informed</span>
+          <span style="margin-left:auto;font-size:11px;color:var(--text3)">
+            💡 Haz clic en ✓ / ⚠ / — para marcar estado de cada subproceso · Edita notas directamente
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS VIEW -->
+    <div class="view-cards hidden" id="viewCards">
+      <div class="overview-grid active" id="cardsGrid">
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#3b82f622;color:#3b82f6">ADM TARAM</span>
+          <div class="card-title">ADMIN ESTRATEGIA</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">3</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#8b5cf644;color:#8b5cf6">JV</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#3b82f622;color:#3b82f6">ADM TARAM</span>
+          <div class="card-title">ADMIN + LEGAL &amp; FINANCIERA</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">22</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#f59e0b44;color:#f59e0b">FM</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#8b5cf622;color:#8b5cf6">TVPN</span>
+          <div class="card-title">TVPN – DISEÑO</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">3</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#8b5cf622;color:#8b5cf6">TVPN</span>
+          <div class="card-title">TVPN – COMUNIDAD</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">6</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#8b5cf622;color:#8b5cf6">TVPN</span>
+          <div class="card-title">TVPN – FOUNDERS</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">3</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#8b5cf622;color:#8b5cf6">TVPN</span>
+          <div class="card-title">TVPN – INVERSIÓN</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">3</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#06b6d444;color:#06b6d4">FS</span><span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#8b5cf622;color:#8b5cf6">TVPN</span>
+          <div class="card-title">TVPN – PORTAFOLIO</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">3</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#8b5cf644;color:#8b5cf6">JV</span><span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#8b5cf622;color:#8b5cf6">TVPN</span>
+          <div class="card-title">TVPN – POSICIONAMIENTO</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">3</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#8b5cf622;color:#8b5cf6">TVPN</span>
+          <div class="card-title">TVPN – OPERACIÓN</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">5</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#8b5cf644;color:#8b5cf6">JV</span><span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#3b82f622;color:#3b82f6">ADM TARAM</span>
+          <div class="card-title">GOBIERNO CORPORATIVO ADM</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">3</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#f59e0b44;color:#f59e0b">FM</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#10b98122;color:#10b981">FIP TARAM I</span>
+          <div class="card-title">GOBIERNO CORPORATIVO FIPs</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#f59e0b44;color:#f59e0b">FM</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">GOBIERNO CORPORATIVO FIPs</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#f59e0b44;color:#f59e0b">FM</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">GOBIERNO CORPORATIVO FIPs</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#f59e0b44;color:#f59e0b">FM</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#10b98122;color:#10b981">FIP TARAM I</span>
+          <div class="card-title">FIPs GESTION LEGAL &amp; FINANCIERA</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">12</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#f59e0b44;color:#f59e0b">FM</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">FIPs GESTION LEGAL &amp; FINANCIERA</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">12</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#f59e0b44;color:#f59e0b">FM</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">FIPs GESTION LEGAL &amp; FINANCIERA</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">12</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#f59e0b44;color:#f59e0b">FM</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#10b98122;color:#10b981">FIP TARAM I</span>
+          <div class="card-title">METRICAS</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#10b98122;color:#10b981">FIP TARAM I</span>
+          <div class="card-title">PORTFOLIO</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#8b5cf644;color:#8b5cf6">JV</span><span class="card-person-chip" style="border-color:#06b6d444;color:#06b6d4">FS</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#10b98122;color:#10b981">FIP TARAM I</span>
+          <div class="card-title">EXITS (APOYO)</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">5</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#8b5cf644;color:#8b5cf6">JV</span><span class="card-person-chip" style="border-color:#06b6d444;color:#06b6d4">FS</span><span class="card-person-chip" style="border-color:#f59e0b44;color:#f59e0b">FM</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">FUNDRAISING</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">8</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">SOURCING</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">5</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#06b6d444;color:#06b6d4">FS</span><span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card selected-card">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">EVAL PRELIM</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">5</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#06b6d444;color:#06b6d4">FS</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">EVAL AVANZADA</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">8</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#8b5cf644;color:#8b5cf6">JV</span><span class="card-person-chip" style="border-color:#06b6d444;color:#06b6d4">FS</span><span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">IC</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#8b5cf644;color:#8b5cf6">JV</span><span class="card-person-chip" style="border-color:#06b6d444;color:#06b6d4">FS</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">DUE DILIGENCE</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">8</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#8b5cf644;color:#8b5cf6">JV</span><span class="card-person-chip" style="border-color:#06b6d444;color:#06b6d4">FS</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">CAPITAL CALLS</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">3</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">DESEMBOLSO - INVERSION</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">6</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">METRICAS</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">PORTFOLIO</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#8b5cf644;color:#8b5cf6">JV</span><span class="card-person-chip" style="border-color:#06b6d444;color:#06b6d4">FS</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#f59e0b22;color:#f59e0b">FIP TARAM II</span>
+          <div class="card-title">EXITS (APOYO)</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">5</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#8b5cf644;color:#8b5cf6">JV</span><span class="card-person-chip" style="border-color:#06b6d444;color:#06b6d4">FS</span><span class="card-person-chip" style="border-color:#f59e0b44;color:#f59e0b">FM</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">FUNDRAISING</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">8</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span><span class="card-person-chip" style="border-color:#a78bfa44;color:#a78bfa">KN</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">SOURCING</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">5</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#ef444444;color:#ef4444">RG</span><span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span><span class="card-person-chip" style="border-color:#a78bfa44;color:#a78bfa">KN</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">EVAL PRELIM</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">5</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span><span class="card-person-chip" style="border-color:#a78bfa44;color:#a78bfa">KN</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">EVAL AVANZADA</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">8</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span><span class="card-person-chip" style="border-color:#a78bfa44;color:#a78bfa">KN</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">IC</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span><span class="card-person-chip" style="border-color:#a78bfa44;color:#a78bfa">KN</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">DUE DILIGENCE</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">8</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#3b82f644;color:#3b82f6">FC</span><span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span><span class="card-person-chip" style="border-color:#a78bfa44;color:#a78bfa">KN</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">CAPITAL CALLS</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">3</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">DESEMBOLSO - INVERSION</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">6</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#10b98144;color:#10b981">AO</span><span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">METRICAS</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span><span class="card-person-chip" style="border-color:#a78bfa44;color:#a78bfa">KN</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">PORTFOLIO</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">4</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span><span class="card-person-chip" style="border-color:#a78bfa44;color:#a78bfa">KN</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="proc-card ">
+        <div class="card-top">
+          <span class="card-ent-tag" style="background:#ef444422;color:#ef4444">FIP ARAUCARIA</span>
+          <div class="card-title">EXITS (APOYO)</div>
+          <span class="status-badge pending" style="font-size:10px;padding:3px 8px">Pendiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--text)">5</div>
+              <div class="card-stat-label">Subprocesos</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--reviewed)">0</div>
+              <div class="card-stat-label">Revisados</div>
+            </div>
+            <div class="card-stat">
+              <div class="card-stat-num" style="color:var(--needs-work)">0</div>
+              <div class="card-stat-label">Con trabajo</div>
+            </div>
+          </div>
+          <div class="card-people">
+            <span class="card-person-chip" style="border-color:#f9731644;color:#f97316">RS</span><span class="card-person-chip" style="border-color:#a78bfa44;color:#a78bfa">KN</span>
+          </div>
+          <div class="card-bar-wrap">
+            <div class="card-bar-outer"><div class="card-bar-reviewed" style="width:0%"></div></div>
+            <div class="card-bar-label">0% revisado</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+</body></html>
+--
